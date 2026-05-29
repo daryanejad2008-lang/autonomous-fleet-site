@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Fleet Overview</h1>
+<p class="subtitle">Northrop Grumman Autonomous Fleet — Aircraft Registry</p>
+<div class="stats">
+  <div class="stat"><div class="num">{{ total }}</div><div class="label">Total Aircraft</div></div>
+  <div class="stat"><div class="num" style="color:#4caf50">{{ active }}</div><div class="label">Active</div></div>
+  <div class="stat"><div class="num" style="color:#ff9800">{{ repair }}</div><div class="label">In Repair</div></div>
+  <div class="stat"><div class="num" style="color:#f44336">{{ retired }}</div><div class="label">Retired</div></div>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Tail #</th><th>Model</th><th>Status</th><th>Manufacture Date</th><th>Total Flight Hours</th></tr>
+    {% for a in aircraft %}
+    <tr>
+      <td>{{ a.tail_number }}</td>
+      <td>{{ a.model }}</td>
+      <td><span class="badge badge-{{ a.status }}">{{ a.status }}</span></td>
+      <td>{{ a.manufacture_date }}</td>
+      <td>{{ "%.1f"|format(a.total_flight_hours) }} hrs</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" style="text-align:center;color:#5a7a9a">No aircraft found.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous Fleet Database</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0a0e1a; color: #c9d1e0; min-height: 100vh; }
+    nav { background: #0d1220; border-bottom: 1px solid #1e3a5f; padding: 0 2rem; display: flex; align-items: center; gap: 2rem; height: 60px; }
+    nav .logo { color: #4fc3f7; font-weight: 700; font-size: 1.1rem; letter-spacing: 1px; text-decoration: none; }
+    nav a { color: #8899aa; text-decoration: none; font-size: 0.9rem; padding: 0.4rem 0.8rem; border-radius: 4px; transition: all 0.2s; }
+    nav a:hover, nav a.active { color: #4fc3f7; background: #1e3a5f33; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    h1 { color: #4fc3f7; font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .subtitle { color: #5a7a9a; font-size: 0.9rem; margin-bottom: 2rem; }
+    .card { background: #0d1220; border: 1px solid #1e3a5f; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat { background: #0d1220; border: 1px solid #1e3a5f; border-radius: 8px; padding: 1.2rem; text-align: center; }
+    .stat .num { font-size: 2rem; font-weight: 700; color: #4fc3f7; }
+    .stat .label { font-size: 0.8rem; color: #5a7a9a; margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 1px; }
+    .search-bar { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .search-bar input, .search-bar select { background: #0d1220; border: 1px solid #1e3a5f; color: #c9d1e0; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.9rem; }
+    .search-bar input { flex: 1; min-width: 200px; }
+    .search-bar button { background: #1565c0; color: white; border: none; padding: 0.5rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+    .search-bar button:hover { background: #1976d2; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { background: #111827; color: #4fc3f7; text-align: left; padding: 0.8rem 1rem; font-weight: 600; letter-spacing: 0.5px; border-bottom: 1px solid #1e3a5f; }
+    td { padding: 0.75rem 1rem; border-bottom: 1px solid #131c2e; }
+    tr:hover td { background: #0f1929; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; }
+    .badge-ACTIVE, .badge-SAFE { background: #0d2e1a; color: #4caf50; border: 1px solid #2e7d32; }
+    .badge-REPAIR, .badge-WARNING { background: #2e1f00; color: #ff9800; border: 1px solid #e65100; }
+    .badge-RETIRED, .badge-CRITICAL { background: #2e0d0d; color: #f44336; border: 1px solid #c62828; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="/">⬡ NGAD FLEET</a>
+    <a href="/" {% if request.endpoint == 'index' %}class="active"{% endif %}>Aircraft</a>
+    <a href="/components" {% if request.endpoint == 'components' %}class="active"{% endif %}>Components</a>
+    <a href="/flight_logs" {% if request.endpoint == 'flight_logs' %}class="active"{% endif %}>Flight Logs</a>
+    <a href="/telemetry" {% if request.endpoint == 'telemetry' %}class="active"{% endif %}>Telemetry</a>
+  </nav>
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

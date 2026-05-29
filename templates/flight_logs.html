@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Flight Logs</h1>
+<p class="subtitle">Mission history and operational records</p>
+<form class="search-bar" method="get">
+  <input type="text" name="q" placeholder="Search mission or operator..." value="{{ search }}">
+  <button type="submit">Search</button>
+</form>
+<div class="card">
+  <table>
+    <tr><th>Aircraft</th><th>Mission</th><th>Operator</th><th>Departure</th><th>Landing</th><th>Duration</th><th>Max Altitude</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.tail_number }}</td>
+      <td>{{ r.mission_name }}</td>
+      <td>{{ r.pilot_operator }}</td>
+      <td>{{ r.departure_time }}</td>
+      <td>{{ r.landing_time }}</td>
+      <td>{{ "%.1f"|format(r.mission_duration) }} hrs</td>
+      <td>{{ "%.0f"|format(r.max_altitude) }} ft</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" style="text-align:center;color:#5a7a9a">No logs found.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

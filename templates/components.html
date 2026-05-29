@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Components</h1>
+<p class="subtitle">Hardware lifecycle tracking — wear status and safe hour limits</p>
+<form class="search-bar" method="get">
+  <input type="text" name="q" placeholder="Search component name..." value="{{ search }}">
+  <select name="condition">
+    <option value="">All Conditions</option>
+    <option value="SAFE" {% if condition == 'SAFE' %}selected{% endif %}>Safe</option>
+    <option value="WARNING" {% if condition == 'WARNING' %}selected{% endif %}>Warning</option>
+    <option value="CRITICAL" {% if condition == 'CRITICAL' %}selected{% endif %}>Critical</option>
+  </select>
+  <button type="submit">Filter</button>
+</form>
+<div class="card">
+  <table>
+    <tr><th>Aircraft</th><th>Component</th><th>Serial #</th><th>Install Date</th><th>Hours Used</th><th>Max Hours</th><th>Condition</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.tail_number }}</td>
+      <td>{{ r.component_name }}</td>
+      <td>{{ r.serial_number }}</td>
+      <td>{{ r.install_date }}</td>
+      <td>{{ "%.1f"|format(r.current_hours) }}</td>
+      <td>{{ "%.1f"|format(r.max_safe_hours) }}</td>
+      <td><span class="badge badge-{{ r.condition_status }}">{{ r.condition_status }}</span></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" style="text-align:center;color:#5a7a9a">No components found.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

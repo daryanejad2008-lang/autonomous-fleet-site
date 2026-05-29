@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Sensor Telemetry</h1>
+<p class="subtitle">Real-time physics data — vibration, thermal, and structural stress readings</p>
+<form class="search-bar" method="get">
+  <select name="flight_id">
+    <option value="">All Missions</option>
+    {% for f in flights %}
+    <option value="{{ f.flight_id }}" {% if selected == f.flight_id|string %}selected{% endif %}>{{ f.mission_name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+</form>
+<div class="card">
+  <table>
+    <tr><th>Mission</th><th>Timestamp</th><th>Engine Temp (°C)</th><th>Vibration (g)</th><th>G-Force</th><th>Wing Stress (MPa)</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.mission_name }}</td>
+      <td>{{ r.timestamp }}</td>
+      <td>{{ "%.1f"|format(r.engine_temperature) }}</td>
+      <td>{{ "%.3f"|format(r.vibration_force) }}</td>
+      <td>{{ "%.2f"|format(r.g_force) }}</td>
+      <td>{{ "%.2f"|format(r.wing_stress) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" style="text-align:center;color:#5a7a9a">No telemetry data found.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
